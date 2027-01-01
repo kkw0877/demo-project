@@ -16,6 +16,9 @@ npm run build
 npm test         # node:test on lib/chat.test.ts and app/api/analyze/route.test.ts
 node --test --test-name-pattern="통계" lib/chat.test.ts   # single test
 npx tsc --noEmit # type check
+npm run verify   # test + type check + build
+bash scripts/e2e.sh          # browser check with a fake AI response (needs dev-browser); --real makes a billed call
+node scripts/eval.mjs        # billed: checks real analysis of the sample; needs a running dev server. Run after prompt or model changes
 ```
 
 There is no linter.

@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test lib/chat.test.ts app/api/analyze/route.test.ts"
+    "test": "node --test lib/chat.test.ts app/api/analyze/route.test.ts",
+    "verify": "npm test && tsc --noEmit && next build"
   },
   "dependencies": {
     "next": "^16.5.3",
