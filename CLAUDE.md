@@ -13,7 +13,7 @@ A deliberately small prototype MVP: a community chat room owner uploads a KakaoT
 ```bash
 npm run dev      # needs OPENAI_API_KEY in .env or .env.local for the analysis call
 npm run build
-npm test         # node:test on lib/chat.test.ts only
+npm test         # node:test on lib/chat.test.ts and app/api/analyze/route.test.ts
 node --test --test-name-pattern="통계" lib/chat.test.ts   # single test
 npx tsc --noEmit # type check
 ```
@@ -28,5 +28,5 @@ There is no linter.
 
 ## Constraints
 
-- `package.json` is `"type": "module"` and tests run `.ts` files directly through Node's type stripping (Node 22.18+), so the test imports `./chat.ts` with its extension and TypeScript code must stay erasable (no enums or parameter properties).
+- `package.json` is `"type": "module"` and tests run `.ts` files directly through Node's type stripping (Node 22.18+), so anything the tests load (including `route.ts`) imports local modules with the `.ts` extension and TypeScript code must stay erasable (no enums or parameter properties).
 - The GitHub repository is public. Only the fictional `sample/kakao-sample.csv` belongs in it, never a real chat export.

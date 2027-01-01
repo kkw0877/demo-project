@@ -26,6 +26,18 @@ test("통계를 계산한다", () => {
   assert.deepEqual(stats.daily, [["2026-01-01", 1], ["2026-01-02", 2]]);
 });
 
+test("Date, User, Message 중 하나가 빈 행은 제외한다", () => {
+  const csv = "Date,User,Message\n,a,x\n2026-01-01 10:00:00,,x\n2026-01-01 10:00:00,a,\n2026-01-01 10:00:00,b,ok";
+  assert.deepEqual(parseChat(csv), [{ date: "2026-01-01 10:00:00", user: "b", message: "ok" }]);
+});
+
+test("topUsers는 메시지 수 내림차순으로 최대 5명이다", () => {
+  const messages = ["a", "b", "c", "d", "e", "f"].flatMap((user, i) =>
+    Array.from({ length: i + 1 }, () => ({ date: "2026-01-01 09:00:00", user, message: "x" })),
+  );
+  assert.deepEqual(getStats(messages).topUsers, [["f", 6], ["e", 5], ["d", 4], ["c", 3], ["b", 2]]);
+});
+
 test("샘플 CSV를 읽을 수 있다", () => {
   const csv = readFileSync(new URL("../sample/kakao-sample.csv", import.meta.url), "utf8");
   assert.ok(parseChat(csv).length > 30);

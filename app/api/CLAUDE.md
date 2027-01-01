@@ -10,4 +10,4 @@
 - The model comes from `OPENAI_MODEL` (default `gpt-6-luna`, chosen to keep testing cheap).
 - There is no auth or rate limit, so a public deployment would let anyone spend the API key.
 
-The unit tests do not cover this route. To check it, run `npm run dev` and POST to it; a valid request with a key set is a real, billed OpenAI call.
+`analyze/route.test.ts` covers this route with a fake `fetch`, so `npm test` makes no OpenAI call. It does not judge the quality of the model's answers. To check that, run `npm run dev` and POST to the route; a valid request with a key set is a real, billed OpenAI call.

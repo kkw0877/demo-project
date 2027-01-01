@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import { zodTextFormat } from "openai/helpers/zod";
 import { z } from "zod";
-import { MAX_MESSAGES } from "../../../lib/chat";
+import { MAX_MESSAGES } from "../../../lib/chat.ts";
 
 const MODEL = process.env.OPENAI_MODEL || "gpt-6-luna";
 
